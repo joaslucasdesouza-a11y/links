@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joás Lucas · Mídia para Igrejas</title>
+<meta name="description" content="Ensino a mídia da sua igreja a criar com identidade. Design, vídeo, projeção e IA. Pack, curso e mentoria.">
+<meta property="og:title" content="Joás Lucas · Mídia para Igrejas">
+<meta property="og:description" content="Design, vídeo, projeção e IA pra equipes de igreja. Fundos grátis, pack, curso e mentoria.">
+<meta property="og:image" content="assets/foto-perfil.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#080808">
+<style>
+  /* Tusker Grotesk entra aqui quando o arquivo licenciado estiver em fonts/tusker.woff2.
+     Enquanto isso, a Anton com leve esticada vertical reproduz o mesmo gesto visual. */
+  @font-face {
+    font-family: 'Tusker';
+    src: url('fonts/tusker.woff2') format('woff2');
+    font-weight: 700;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Anton';
+    src: url('fonts/anton.woff2') format('woff2');
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Archivo';
+    src: url('fonts/archivo.woff2') format('woff2');
+    font-display: swap;
+  }
+  :root {
+    --lima: #C6FF00;
+    --preto: #080808;
+    --card: #141414;
+    --borda: #2b2b2b;
+    --texto: #f5f5f5;
+    --cinza: #a8a8a8;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--preto);
+    color: var(--texto);
+    font-family: 'Archivo', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 42% at 50% -6%, rgba(198,255,0,.14), transparent 65%);
+    pointer-events: none;
+  }
+  .wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 48px 20px 40px;
+    position: relative;
+  }
+  .foto {
+    width: 168px; height: 168px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+    border: 5px solid var(--lima);
+    box-shadow: 0 0 44px rgba(198,255,0,.28);
+  }
+  h1.nome {
+    font-family: 'Tusker', 'Anton', sans-serif;
+    font-size: clamp(64px, 17vw, 104px);
+    line-height: .95;
+    letter-spacing: .005em;
+    text-align: center;
+    text-transform: uppercase;
+    margin-top: 26px;
+    transform: scaleY(1.08);
+    transform-origin: center top;
+  }
+  .promessa {
+    text-align: center;
+    color: var(--texto);
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.45;
+    margin-top: 22px;
+  }
+  .temas {
+    text-align: center;
+    color: var(--cinza);
+    font-size: 15px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-top: 10px;
+  }
+  .letreiro {
+    margin: 34px -20px 6px;
+    background: var(--lima);
+    overflow: hidden;
+    transform: rotate(-1.2deg) scale(1.02);
+    box-shadow: 0 8px 30px rgba(198,255,0,.18);
+  }
+  .letreiro .faixa {
+    display: flex;
+    width: max-content;
+    animation: rolar 22s linear infinite;
+    padding: 10px 0;
+  }
+  .letreiro span {
+    font-family: 'Tusker', 'Anton', sans-serif;
+    font-size: 24px;
+    color: #0a0a0a;
+    text-transform: uppercase;
+    white-space: nowrap;
+    padding-right: 14px;
+    transform: scaleY(1.08);
+  }
+  @keyframes rolar { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--borda);
+    border-radius: 22px;
+    padding: 26px 24px 24px;
+    margin-top: 22px;
+    transition: transform .18s ease, border-color .18s ease;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(198,255,0,.45); }
+  .card.destaque { border-color: rgba(198,255,0,.55); background: linear-gradient(180deg, #171a10, var(--card)); }
+  .selo {
+    display: inline-block;
+    background: var(--lima);
+    color: #0a0a0a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: 7px 14px;
+    border-radius: 999px;
+  }
+  .card h2 {
+    font-family: 'Tusker', 'Anton', sans-serif;
+    font-size: clamp(38px, 9.5vw, 50px);
+    line-height: 1.02;
+    text-transform: uppercase;
+    margin-top: 16px;
+    transform: scaleY(1.06);
+    transform-origin: left top;
+  }
+  .card p {
+    color: var(--cinza);
+    font-size: 16.5px;
+    line-height: 1.55;
+    margin-top: 12px;
+  }
+  .botao {
+    display: block;
+    text-align: center;
+    background: var(--texto);
+    color: #0a0a0a;
+    font-weight: 800;
+    font-size: 16.5px;
+    text-decoration: none;
+    padding: 15px 18px;
+    border-radius: 14px;
+    margin-top: 20px;
+    transition: background .15s ease, transform .15s ease;
+  }
+  .botao:hover { background: var(--lima); transform: translateY(-1px); }
+  .botao.lima { background: var(--lima); }
+  .botao.lima:hover { background: #d8ff4d; }
+  .whats {
+    display: block;
+    text-align: center;
+    margin-top: 30px;
+    border: 1.5px solid var(--lima);
+    color: var(--lima);
+    font-weight: 800;
+    font-size: 16.5px;
+    text-decoration: none;
+    padding: 16px 18px;
+    border-radius: 14px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .whats:hover { background: var(--lima); color: #0a0a0a; }
+  footer {
+    text-align: center;
+    color: #6f6f6f;
+    font-size: 13.5px;
+    margin-top: 34px;
+    letter-spacing: .04em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .letreiro .faixa { animation: none; }
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="foto" src="assets/foto-perfil.jpg" alt="Joás Lucas">
+    <h1 class="nome">Joás Lucas</h1>
+    <p class="promessa">Ensino a mídia da sua igreja a criar com identidade.</p>
+    <p class="temas">Design · Vídeo · Projeção · IA</p>
+
+    <div class="letreiro" aria-hidden="true">
+      <div class="faixa">
+        <span>Design ◆ Vídeo ◆ Projeção ◆ IA ◆ Culto ◆&nbsp;</span>
+        <span>Design ◆ Vídeo ◆ Projeção ◆ IA ◆ Culto ◆&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="card">
+      <span class="selo">Comece por aqui · Grátis</span>
+      <h2>Fundos pro Telão</h2>
+      <p>Fundos de projeção prontos pra sua equipe parar de improvisar o telão toda semana.</p>
+      <a class="botao" href="#">Baixar fundos grátis</a>
+    </section>
+
+    <section class="card destaque">
+      <span class="selo">O mais completo</span>
+      <h2>Arsenal da Mídia</h2>
+      <p>PSDs, fundos, aberturas e modelos prontos com identidade, pra equipe inteira da sua igreja usar.</p>
+      <a class="botao lima" href="#">Acessar o Arsenal</a>
+    </section>
+
+    <section class="card">
+      <span class="selo">Curso</span>
+      <h2>Culto em Vídeo</h2>
+      <p>Gravar, editar e projetar o culto com padrão profissional, do celular ao telão.</p>
+      <a class="botao" href="#">Entrar na lista de espera</a>
+    </section>
+
+    <section class="card">
+      <span class="selo">Aplicação</span>
+      <h2>Mentoria Mídia com Identidade</h2>
+      <p>Acompanhamento direto comigo pra estruturar a mídia da sua igreja.</p>
+      <a class="botao" href="#">Aplicar pra mentoria</a>
+    </section>
+
+    <a class="whats" href="https://wa.me/5537998084324">Montar o kit da minha igreja</a>
+
+    <footer>© 2026 Joás Lucas · @joas.crtv</footer>
+  </main>
+</body>
+</html>
